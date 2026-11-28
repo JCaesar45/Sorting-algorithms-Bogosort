@@ -4,15 +4,6 @@
 
 A luxury landing page, a small API and three benchmark suites, all built around the world's most patient sorting algorithm. Bogosort shuffles a list at random until it happens to be sorted. Nothing about it is efficient, which is exactly why it makes a good stage for a demo.
 
-## The cast
-
-| Part | Language | Job |
-| --- | --- | --- |
-| `public/index.html` | HTML, CSS, JavaScript (one file) | The storefront and the live shuffling demo |
-| `src/` | TypeScript on Node | Static hosting, waitlist API and bogosort API, no runtime dependencies |
-| `python/` | Python 3 | Seeded benchmark that compares real shuffle counts with theory |
-| `java/` | Java 11+ | The same benchmark, as a cross-check |
-
 ## Product structure
 
 ```
