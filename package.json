@@ -1,0 +1,17 @@
+{
+  "name": "maison-bogo",
+  "version": "1.0.0",
+  "description": "Landing page, API and benchmarks for the world's most patient sorting algorithm.",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "node --test dist/bogosort.test.js",
+    "dev": "tsc && node dist/server.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}
