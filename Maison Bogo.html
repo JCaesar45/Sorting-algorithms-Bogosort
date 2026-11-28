@@ -1,200 +1,599 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maison Bogo – The slowest sort money can buy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme:light;
-  --bg:#ece7f1;--surface:#faf7fc;--ink:#2a1833;--muted:#6c5a78;--gold:#9a7424;--garnet:#8c2f45;--line:#cfc4d8;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){color-scheme:dark;--bg:#1d1226;--surface:#2a1b36;--ink:#f3ead9;--muted:#b7a6c4;--gold:#e3c88a;--garnet:#d6657f;--line:#43304f}
-}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#1d1226;--surface:#2a1b36;--ink:#f3ead9;--muted:#b7a6c4;--gold:#e3c88a;--garnet:#d6657f;--line:#43304f}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
-h1,h2{font-family:Italiana,"Didot","Bodoni MT",Georgia,serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
-h1{font-size:clamp(3rem,9vw,6.6rem)}
-h2{font-size:clamp(2rem,5vw,3.4rem)}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.brand{font-family:Italiana,Georgia,serif;font-size:1.6rem;text-decoration:none}
-.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:var(--bg);padding:14px 30px;font:700 .95rem Manrope,sans-serif;text-decoration:none;cursor:pointer;border-radius:2px;transition:background .25s,color .25s}
-.btn:hover{background:transparent;color:var(--gold)}
-.btn.ghost{background:transparent;color:var(--gold)}
-.btn.ghost:hover{background:var(--gold);color:var(--bg)}
-:focus-visible{outline:2px solid var(--garnet);outline-offset:3px}
-.hero{padding:40px 0 70px}
-.hero p.lede{max-width:34em;color:var(--muted);font-size:1.15rem;margin:26px 0 0}
-.stage{margin-top:44px;border:1px solid var(--line);background:var(--surface);padding:28px}
-.bars{display:flex;align-items:flex-end;gap:10px;height:230px;border-bottom:1px solid var(--line);padding-bottom:0}
-.bar{flex:1;background:linear-gradient(var(--gold),var(--garnet));border-radius:2px 2px 0 0;transition:height .12s;display:flex;align-items:flex-start;justify-content:center;color:var(--bg);font-weight:700;font-size:.85rem;padding-top:6px}
-.bars.done .bar{background:var(--gold)}
-.ctrl{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:22px}
-.ctrl label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:4px}
-.ctrl input[type=range]{accent-color:var(--garnet);width:150px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:26px}
-.stats div{border-left:2px solid var(--gold);padding-left:14px}
-.stats b{display:block;font:400 2rem Italiana,Georgia,serif}
-.stats span{color:var(--muted);font-size:.85rem}
-section{padding:80px 0;border-top:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:44px;margin-top:40px}
-.grid h3{font-family:Italiana,Georgia,serif;font-weight:400;font-size:1.6rem;margin:0 0 8px}
-.grid p{margin:0;color:var(--muted)}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:40px}
-.tier{border:1px solid var(--line);padding:30px;background:var(--surface)}
-.tier.pick{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.tier h3{margin:0;font:400 1.7rem Italiana,Georgia,serif}
-.tier .price{font:400 2.6rem Italiana,Georgia,serif;margin:10px 0}
-.tier ul{padding-left:18px;color:var(--muted);margin:0 0 22px}
-form.join{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-form.join input{flex:1;min-width:220px;padding:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;border-radius:2px}
-#msg{min-height:1.6em;margin-top:14px;color:var(--gold);font-weight:500}
-footer{padding:50px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <nav>
-    <a class="brand" href="#top">Maison Bogo</a>
-    <a class="btn ghost" href="#reserve">Reserve a seat</a>
-  </nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Maison Bogo – The slowest sort money can buy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ece7f1;
+        --surface: #faf7fc;
+        --ink: #2a1833;
+        --muted: #6c5a78;
+        --gold: #9a7424;
+        --garnet: #8c2f45;
+        --line: #cfc4d8;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #1d1226;
+          --surface: #2a1b36;
+          --ink: #f3ead9;
+          --muted: #b7a6c4;
+          --gold: #e3c88a;
+          --garnet: #d6657f;
+          --line: #43304f;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #1d1226;
+        --surface: #2a1b36;
+        --ink: #f3ead9;
+        --muted: #b7a6c4;
+        --gold: #e3c88a;
+        --garnet: #d6657f;
+        --line: #43304f;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+        scroll-behavior: smooth;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 17px/1.65 Manrope,
+          system-ui,
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2 {
+        font-family: Italiana, "Didot", "Bodoni MT", Georgia, serif;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        line-height: 1.05;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(3rem, 9vw, 6.6rem);
+      }
+      h2 {
+        font-size: clamp(2rem, 5vw, 3.4rem);
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 0;
+      }
+      .brand {
+        font-family: Italiana, Georgia, serif;
+        font-size: 1.6rem;
+        text-decoration: none;
+      }
+      .btn {
+        display: inline-block;
+        border: 1px solid var(--gold);
+        background: var(--gold);
+        color: var(--bg);
+        padding: 14px 30px;
+        font:
+          700 0.95rem Manrope,
+          sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+        border-radius: 2px;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      .btn:hover {
+        background: transparent;
+        color: var(--gold);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--gold);
+      }
+      .btn.ghost:hover {
+        background: var(--gold);
+        color: var(--bg);
+      }
+      :focus-visible {
+        outline: 2px solid var(--garnet);
+        outline-offset: 3px;
+      }
+      .hero {
+        padding: 40px 0 70px;
+      }
+      .hero p.lede {
+        max-width: 34em;
+        color: var(--muted);
+        font-size: 1.15rem;
+        margin: 26px 0 0;
+      }
+      .stage {
+        margin-top: 44px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        padding: 28px;
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        height: 230px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 0;
+      }
+      .bar {
+        flex: 1;
+        background: linear-gradient(var(--gold), var(--garnet));
+        border-radius: 2px 2px 0 0;
+        transition: height 0.12s;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        color: var(--bg);
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding-top: 6px;
+      }
+      .bars.done .bar {
+        background: var(--gold);
+      }
+      .ctrl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+        align-items: center;
+        margin-top: 22px;
+      }
+      .ctrl label {
+        display: flex;
+        flex-direction: column;
+        font-size: 0.85rem;
+        color: var(--muted);
+        gap: 4px;
+      }
+      .ctrl input[type="range"] {
+        accent-color: var(--garnet);
+        width: 150px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 18px;
+        margin-top: 26px;
+      }
+      .stats div {
+        border-left: 2px solid var(--gold);
+        padding-left: 14px;
+      }
+      .stats b {
+        display: block;
+        font:
+          400 2rem Italiana,
+          Georgia,
+          serif;
+      }
+      .stats span {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      section {
+        padding: 80px 0;
+        border-top: 1px solid var(--line);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 44px;
+        margin-top: 40px;
+      }
+      .grid h3 {
+        font-family: Italiana, Georgia, serif;
+        font-weight: 400;
+        font-size: 1.6rem;
+        margin: 0 0 8px;
+      }
+      .grid p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .tiers {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 24px;
+        margin-top: 40px;
+      }
+      .tier {
+        border: 1px solid var(--line);
+        padding: 30px;
+        background: var(--surface);
+      }
+      .tier.pick {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 1px var(--gold);
+      }
+      .tier h3 {
+        margin: 0;
+        font:
+          400 1.7rem Italiana,
+          Georgia,
+          serif;
+      }
+      .tier .price {
+        font:
+          400 2.6rem Italiana,
+          Georgia,
+          serif;
+        margin: 10px 0;
+      }
+      .tier ul {
+        padding-left: 18px;
+        color: var(--muted);
+        margin: 0 0 22px;
+      }
+      form.join {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      form.join input {
+        flex: 1;
+        min-width: 220px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        border-radius: 2px;
+      }
+      #msg {
+        min-height: 1.6em;
+        margin-top: 14px;
+        color: var(--gold);
+        font-weight: 500;
+      }
+      footer {
+        padding: 50px 0;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#top">Maison Bogo</a>
+        <a class="btn ghost" href="#reserve">Reserve a seat</a>
+      </nav>
 
-  <header class="hero" id="top">
-    <h1>Every order,<br>eventually.</h1>
-    <p class="lede">Bogosort shuffles your data at random until it happens to be sorted. It is wildly inefficient, and it is the most honest sorting algorithm ever written. Watch it work below.</p>
+      <header class="hero" id="top">
+        <h1>
+          Every order,
+          <br />
+          eventually.
+        </h1>
+        <p class="lede">
+          Bogosort shuffles your data at random until it happens to be sorted.
+          It is wildly inefficient, and it is the most honest sorting algorithm
+          ever written. Watch it work below.
+        </p>
 
-    <div class="stage" aria-label="Live bogosort demonstration">
-      <div class="bars" id="bars" role="img" aria-label="Bars being shuffled"></div>
-      <div class="ctrl">
-        <button class="btn" id="go" type="button">Start shuffling</button>
-        <label>Items: <span id="nOut">6</span>
-          <input id="n" type="range" min="3" max="8" value="6">
-        </label>
-        <label>Shuffles per frame: <span id="sOut">1</span>
-          <input id="s" type="range" min="1" max="60" value="1">
-        </label>
-      </div>
-      <div class="stats" aria-live="polite">
-        <div><b id="tries">0</b><span>shuffles so far</span></div>
-        <div><b id="odds">1 in 720</b><span>chance per shuffle</span></div>
-        <div><b id="time">0.0s</b><span>time spent</span></div>
-      </div>
+        <div class="stage" aria-label="Live bogosort demonstration">
+          <div
+            class="bars"
+            id="bars"
+            role="img"
+            aria-label="Bars being shuffled"
+          ></div>
+          <div class="ctrl">
+            <button class="btn" id="go" type="button">Start shuffling</button>
+            <label>
+              Items:
+              <span id="nOut">6</span>
+              <input id="n" type="range" min="3" max="8" value="6" />
+            </label>
+            <label>
+              Shuffles per frame:
+              <span id="sOut">1</span>
+              <input id="s" type="range" min="1" max="60" value="1" />
+            </label>
+          </div>
+          <div class="stats" aria-live="polite">
+            <div>
+              <b id="tries">0</b>
+              <span>shuffles so far</span>
+            </div>
+            <div>
+              <b id="odds">1 in 720</b>
+              <span>chance per shuffle</span>
+            </div>
+            <div>
+              <b id="time">0.0s</b>
+              <span>time spent</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section>
+        <h2>Why a house would stock it</h2>
+        <div class="grid">
+          <div>
+            <h3>Zero cleverness</h3>
+            <p>
+              No pivots, no merges, no heaps. One loop checks the order and one
+              shuffle tries again. Anyone on your team can audit it in a minute.
+            </p>
+          </div>
+          <div>
+            <h3>Best case is linear</h3>
+            <p>
+              Hand it a list that is already in order and it finishes after a
+              single pass through the elements.
+            </p>
+          </div>
+          <div>
+            <h3>Worst case is infinite</h3>
+            <p>
+              Nothing guarantees a random shuffle ever lands on the sorted
+              order. That is a promise no other algorithm dares to make.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Choose your patience</h2>
+        <div class="tiers">
+          <div class="tier">
+            <h3>Atelier</h3>
+            <div class="price">Free</div>
+            <ul>
+              <li>Up to 8 items</li>
+              <li>Shuffle counter</li>
+              <li>Community support</li>
+            </ul>
+            <a class="btn ghost" href="#reserve">Start free</a>
+          </div>
+          <div class="tier pick">
+            <h3>Maison</h3>
+            <div class="price">
+              $49
+              <small style="font-size: 1rem">/mo</small>
+            </div>
+            <ul>
+              <li>Everything in Atelier</li>
+              <li>Seeded, repeatable shuffles</li>
+              <li>Weekly expected-time reports</li>
+            </ul>
+            <a class="btn" href="#reserve">Reserve Maison</a>
+          </div>
+          <div class="tier">
+            <h3>Grand Salon</h3>
+            <div class="price">
+              $299
+              <small style="font-size: 1rem">/mo</small>
+            </div>
+            <ul>
+              <li>Everything in Maison</li>
+              <li>Dedicated cluster of optimists</li>
+              <li>Named engineer on call</li>
+            </ul>
+            <a class="btn ghost" href="#reserve">Talk to us</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="reserve">
+        <h2>Reserve your seat</h2>
+        <p style="color: var(--muted); max-width: 34em">
+          Leave your email and we will write when the next cohort opens. This
+          page keeps nothing you type; the form only shows a confirmation.
+        </p>
+        <form class="join" id="join" novalidate>
+          <input
+            id="email"
+            type="email"
+            placeholder="you@company.com"
+            autocomplete="email"
+            aria-label="Email address"
+            required
+          />
+          <button class="btn" type="submit">Join the waitlist</button>
+        </form>
+        <div id="msg" role="status"></div>
+      </section>
+
+      <footer>
+        <p>
+          Reference: Gruber, H., Holzer, M., &amp; Ruepp, O. (2007). Sorting the
+          slow way: An analysis of perversely awful randomized sorting
+          algorithms. In P. Crescenzi, G. Prencipe, &amp; G. Pucci (Eds.),
+          <i>Fun with algorithms</i>
+          (pp. 183–197). Springer.
+        </p>
+        <p>© 2026 Maison Bogo. A demonstration project.</p>
+      </footer>
     </div>
-  </header>
 
-  <section>
-    <h2>Why a house would stock it</h2>
-    <div class="grid">
-      <div><h3>Zero cleverness</h3><p>No pivots, no merges, no heaps. One loop checks the order and one shuffle tries again. Anyone on your team can audit it in a minute.</p></div>
-      <div><h3>Best case is linear</h3><p>Hand it a list that is already in order and it finishes after a single pass through the elements.</p></div>
-      <div><h3>Worst case is infinite</h3><p>Nothing guarantees a random shuffle ever lands on the sorted order. That is a promise no other algorithm dares to make.</p></div>
-    </div>
-  </section>
+    <script>
+      (function () {
+        "use strict";
+        var barsEl = document.getElementById("bars"),
+          go = document.getElementById("go"),
+          nIn = document.getElementById("n"),
+          sIn = document.getElementById("s"),
+          nOut = document.getElementById("nOut"),
+          sOut = document.getElementById("sOut"),
+          triesEl = document.getElementById("tries"),
+          oddsEl = document.getElementById("odds"),
+          timeEl = document.getElementById("time");
+        var list = [],
+          tries = 0,
+          running = false,
+          t0 = 0,
+          raf = 0;
 
-  <section>
-    <h2>Choose your patience</h2>
-    <div class="tiers">
-      <div class="tier"><h3>Atelier</h3><div class="price">Free</div><ul><li>Up to 8 items</li><li>Shuffle counter</li><li>Community support</li></ul><a class="btn ghost" href="#reserve">Start free</a></div>
-      <div class="tier pick"><h3>Maison</h3><div class="price">$49<small style="font-size:1rem">/mo</small></div><ul><li>Everything in Atelier</li><li>Seeded, repeatable shuffles</li><li>Weekly expected-time reports</li></ul><a class="btn" href="#reserve">Reserve Maison</a></div>
-      <div class="tier"><h3>Grand Salon</h3><div class="price">$299<small style="font-size:1rem">/mo</small></div><ul><li>Everything in Maison</li><li>Dedicated cluster of optimists</li><li>Named engineer on call</li></ul><a class="btn ghost" href="#reserve">Talk to us</a></div>
-    </div>
-  </section>
+        function fact(k) {
+          var r = 1;
+          for (var i = 2; i <= k; i++) r *= i;
+          return r;
+        }
+        function isSorted(a) {
+          for (var i = 1; i < a.length; i++) if (a[i - 1] > a[i]) return false;
+          return true;
+        }
+        function shuffle(a) {
+          for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = a[i];
+            a[i] = a[j];
+            a[j] = t;
+          }
+        }
 
-  <section id="reserve">
-    <h2>Reserve your seat</h2>
-    <p style="color:var(--muted);max-width:34em">Leave your email and we will write when the next cohort opens. This page keeps nothing you type; the form only shows a confirmation.</p>
-    <form class="join" id="join" novalidate>
-      <input id="email" type="email" placeholder="you@company.com" autocomplete="email" aria-label="Email address" required>
-      <button class="btn" type="submit">Join the waitlist</button>
-    </form>
-    <div id="msg" role="status"></div>
-  </section>
+        function fresh() {
+          var n = +nIn.value;
+          list = [];
+          for (var i = 1; i <= n; i++) list.push(i);
+          do {
+            shuffle(list);
+          } while (n > 1 && isSorted(list));
+          tries = 0;
+          barsEl.classList.remove("done");
+          oddsEl.textContent = "1 in " + fact(n).toLocaleString("en-US");
+          timeEl.textContent = "0.0s";
+          draw();
+        }
+        function draw() {
+          var n = list.length,
+            html = "";
+          for (var i = 0; i < n; i++) {
+            html +=
+              '<div class="bar" style="height:' +
+              Math.round((list[i] / n) * 100) +
+              '%">' +
+              list[i] +
+              "</div>";
+          }
+          barsEl.innerHTML = html;
+          triesEl.textContent = tries.toLocaleString("en-US");
+        }
+        function stop(label) {
+          running = false;
+          cancelAnimationFrame(raf);
+          go.textContent = label;
+        }
+        function frame() {
+          if (!running) return;
+          var batch = +sIn.value,
+            done = false;
+          for (var k = 0; k < batch; k++) {
+            shuffle(list);
+            tries++;
+            if (isSorted(list)) {
+              done = true;
+              break;
+            }
+          }
+          draw();
+          timeEl.textContent =
+            ((performance.now() - t0) / 1000).toFixed(1) + "s";
+          if (done) {
+            barsEl.classList.add("done");
+            stop("Shuffle again");
+            go.dataset.again = "1";
+            return;
+          }
+          raf = requestAnimationFrame(frame);
+        }
+        go.addEventListener("click", function () {
+          if (running) {
+            stop("Resume shuffling");
+            return;
+          }
+          if (go.dataset.again) {
+            delete go.dataset.again;
+            fresh();
+          }
+          running = true;
+          go.textContent = "Pause";
+          t0 = performance.now() - (parseFloat(timeEl.textContent) || 0) * 1000;
+          raf = requestAnimationFrame(frame);
+        });
+        nIn.addEventListener("input", function () {
+          nOut.textContent = nIn.value;
+          stop("Start shuffling");
+          delete go.dataset.again;
+          fresh();
+        });
+        sIn.addEventListener("input", function () {
+          sOut.textContent = sIn.value;
+        });
+        fresh();
 
-  <footer>
-    <p>Reference: Gruber, H., Holzer, M., &amp; Ruepp, O. (2007). Sorting the slow way: An analysis of perversely awful randomized sorting algorithms. In P. Crescenzi, G. Prencipe, &amp; G. Pucci (Eds.), <i>Fun with algorithms</i> (pp. 183–197). Springer.</p>
-    <p>© 2026 Maison Bogo. A demonstration project.</p>
-  </footer>
-</div>
-
-<script>
-(function(){
-  "use strict";
-  var barsEl=document.getElementById("bars"),go=document.getElementById("go"),
-      nIn=document.getElementById("n"),sIn=document.getElementById("s"),
-      nOut=document.getElementById("nOut"),sOut=document.getElementById("sOut"),
-      triesEl=document.getElementById("tries"),oddsEl=document.getElementById("odds"),timeEl=document.getElementById("time");
-  var list=[],tries=0,running=false,t0=0,raf=0;
-
-  function fact(k){var r=1;for(var i=2;i<=k;i++)r*=i;return r}
-  function isSorted(a){for(var i=1;i<a.length;i++)if(a[i-1]>a[i])return false;return true}
-  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}}
-
-  function fresh(){
-    var n=+nIn.value;
-    list=[];for(var i=1;i<=n;i++)list.push(i);
-    do{shuffle(list)}while(n>1&&isSorted(list));
-    tries=0;barsEl.classList.remove("done");
-    oddsEl.textContent="1 in "+fact(n).toLocaleString("en-US");
-    timeEl.textContent="0.0s";
-    draw();
-  }
-  function draw(){
-    var n=list.length,html="";
-    for(var i=0;i<n;i++){
-      html+='<div class="bar" style="height:'+Math.round(list[i]/n*100)+'%">'+list[i]+'</div>';
-    }
-    barsEl.innerHTML=html;
-    triesEl.textContent=tries.toLocaleString("en-US");
-  }
-  function stop(label){
-    running=false;cancelAnimationFrame(raf);go.textContent=label;
-  }
-  function frame(){
-    if(!running)return;
-    var batch=+sIn.value,done=false;
-    for(var k=0;k<batch;k++){
-      shuffle(list);tries++;
-      if(isSorted(list)){done=true;break}
-    }
-    draw();
-    timeEl.textContent=((performance.now()-t0)/1000).toFixed(1)+"s";
-    if(done){barsEl.classList.add("done");stop("Shuffle again");go.dataset.again="1";return}
-    raf=requestAnimationFrame(frame);
-  }
-  go.addEventListener("click",function(){
-    if(running){stop("Resume shuffling");return}
-    if(go.dataset.again){delete go.dataset.again;fresh()}
-    running=true;go.textContent="Pause";
-    t0=performance.now()-(parseFloat(timeEl.textContent)||0)*1000;
-    raf=requestAnimationFrame(frame);
-  });
-  nIn.addEventListener("input",function(){nOut.textContent=nIn.value;stop("Start shuffling");delete go.dataset.again;fresh()});
-  sIn.addEventListener("input",function(){sOut.textContent=sIn.value});
-  fresh();
-
-  var form=document.getElementById("join"),email=document.getElementById("email"),msg=document.getElementById("msg");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
-    var v=email.value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
-      msg.style.color="var(--garnet)";
-      msg.textContent="Enter a valid email address, like you@company.com.";
-      email.focus();return;
-    }
-    msg.style.color="var(--gold)";
-    msg.textContent="You’re on the list. We’ll write to "+v+" when the next cohort opens.";
-    form.reset();
-  });
-})();
-</script>
-</body>
+        var form = document.getElementById("join"),
+          email = document.getElementById("email"),
+          msg = document.getElementById("msg");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var v = email.value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+            msg.style.color = "var(--garnet)";
+            msg.textContent =
+              "Enter a valid email address, like you@company.com.";
+            email.focus();
+            return;
+          }
+          msg.style.color = "var(--gold)";
+          msg.textContent =
+            "You’re on the list. We’ll write to " +
+            v +
+            " when the next cohort opens.";
+          form.reset();
+        });
+      })();
+    </script>
+  </body>
 </html>
