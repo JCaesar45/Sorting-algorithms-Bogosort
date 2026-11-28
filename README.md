@@ -20,20 +20,15 @@ maison-bogo/
 ├── package.json
 ├── tsconfig.json
 ├── README.md
-├── public/
-│   └── index.html         landing page, styles and scripts together
-├── src/
-│   ├── server.ts          HTTP server, routing, validation, rate limit
-│   ├── bogosort.ts        seeded bogosort with a shuffle budget
-│   ├── bogosort.test.ts   unit tests (node:test)
-│   └── store.ts           waitlist persistence (JSON file, atomic writes)
-├── python/
-│   ├── bogo.py            benchmark CLI
-│   └── test_bogo.py       unit tests (unittest)
-├── java/
-│   └── BogoSort.java      benchmark CLI
-└── data/
-    └── waitlist.json      created on first signup
+├── index.html         landing page, styles and scripts together
+├── server.ts          HTTP server, routing, validation, rate limit
+├── bogosort.ts        seeded bogosort with a shuffle budget
+├── bogosort.test.ts   unit tests (node:test)
+└── store.ts           waitlist persistence (JSON file, atomic writes)
+├── bogo.py            benchmark CLI
+└── test_bogo.py       unit tests (unittest)
+└── BogoSort.java      benchmark CLI
+└── waitlist.json      created on first signup
 ```
 
 ## Quick start
