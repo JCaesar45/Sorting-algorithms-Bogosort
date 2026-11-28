@@ -7,7 +7,7 @@ A luxury landing page, a small API and three benchmark suites, all built around 
 ## Product structure
 
 ```
-maison-bogo/
+Sorting-algorithms-Bogosort/
 ├── package.json
 ├── tsconfig.json
 ├── README.md
